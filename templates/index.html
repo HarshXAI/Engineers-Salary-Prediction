@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Model Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ML Model Prediction</h1>
+        <form method="post" action="{{ url_for('predict') }}">
+            <div class="form-group">
+                <label for="gender">Gender (0 for Male, 1 for Female):</label>
+                <input type="number" id="gender" name="gender" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="12percentage">12th Percentage:</label>
+                <input type="text" id="12percentage" name="12percentage" required>
+            </div>
+            <div class="form-group">
+                <label for="collegetier">College Tier:</label>
+                <input type="text" id="collegetier" name="collegetier" required>
+            </div>
+            <div class="form-group">
+                <label for="degree">Degree:</label>
+                <input type="number" id="degree" name="degree" min="0" max="3" step="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="specialization">Specialization:</label>
+                <input type="number" id="specialization" name="specialization" min="0" max="16" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="collegegpa">College GPA:</label>
+                <input type="text" id="collegegpa" name="collegegpa" required>
+            </div>
+            <div class="form-group">
+                <label for="english">English Score:</label>
+                <input type="text" id="english" name="english" required>
+            </div>
+            <div class="form-group">
+                <label for="logical">Logical Reasoning Score:</label>
+                <input type="text" id="logical" name="logical" required>
+            </div>
+            <div class="form-group">
+                <label for="quant">Quantitative Aptitude Score:</label>
+                <input type="text" id="quant" name="quant" required>
+            </div>
+            <div class="form-group">
+                <label for="domain">Domain:</label>
+                <input type="text" id="domain" name="domain" required>
+            </div>
+            <div class="form-group">
+                <label for="computerprogramming">Computer Programming Score:</label>
+                <input type="text" id="computerprogramming" name="computerprogramming" required>
+            </div>
+
+            <!-- Add ElectronicsAndSemicon -->
+            <div class="form-group">
+                <label for="electronicsandsemicon">Electronics and Semicon Score:</label>
+                <input type="text" id="electronicsandsemicon" name="electronicsandsemicon" required>
+            </div>
+
+            <!-- Add ComputerScience -->
+            <div class="form-group">
+                <label for="computerscience">Computer Science Score:</label>
+                <input type="text" id="computerscience" name="computerscience" required>
+            </div>
+            <div class="form-group">
+                <label for="mechanicalengg">Mechanical Engineering:</label>
+                <input type="text" id="mechanicalengg" name="mechanicalengg" required>
+            </div>
+            <div class="form-group">
+                <label for="electricalengg">Electrical Engineering:</label>
+                <input type="text" id="electricalengg" name="electricalengg" required>
+            </div>
+            <div class="form-group">
+                <label for="telecomengg">Telecommunication Engineering:</label>
+                <input type="text" id="telecomengg" name="telecomengg" required>
+            </div>
+            <div class="form-group">
+                <label for="civilengg">Civil Engineering:</label>
+                <input type="text" id="civilengg" name="civilengg" required>
+            </div>
+            <div class="form-group">
+                <label for="conscientiousness">Conscientiousness:</label>
+                <input type="text" id="conscientiousness" name="conscientiousness" required>
+            </div>
+            <div class="form-group">
+                <label for="agreeableness">Agreeableness:</label>
+                <input type="text" id="agreeableness" name="agreeableness" required>
+            </div>
+            <div class="form-group">
+                <label for="extraversion">Extraversion:</label>
+                <input type="text" id="extraversion" name="extraversion" required>
+            </div>
+            <div class="form-group">
+                <label for="nueroticism">Neuroticism:</label>
+                <input type="text" id="nueroticism" name="nueroticism" required>
+            </div>
+            <div class="form-group">
+                <label for="openess_to_experience">Openness to Experience:</label>
+                <input type="text" id="openess_to_experience" name="openess_to_experience" required>
+            </div>
+            <button type="submit" class="btn">Predict</button>
+        </form>
+        {% if prediction %}
+        <div id="result">Predicted Salary: {{ prediction }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
